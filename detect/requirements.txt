@@ -1,0 +1,12 @@
+Django==5.2.20
+django-cors-headers
+django-redis
+SQLAlchemy
+PyMySQL
+python-dotenv
+langchain-openai
+pyecharts
+pandas
+scikit-learn
+joblib
+openpyxl
