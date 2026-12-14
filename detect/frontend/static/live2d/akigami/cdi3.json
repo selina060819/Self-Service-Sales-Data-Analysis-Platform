@@ -1,0 +1,1689 @@
+{
+	"Version": 3,
+	"Parameters": [
+		{
+			"Id": "ParamBreath",
+			"GroupId": "",
+			"Name": "呼吸"
+		},
+		{
+			"Id": "Param2",
+			"GroupId": "ParamGroup",
+			"Name": "■■■ 按键 ■■■"
+		},
+		{
+			"Id": "Param265",
+			"GroupId": "ParamGroup",
+			"Name": "28. 去水印"
+		},
+		{
+			"Id": "Param6",
+			"GroupId": "ParamGroup",
+			"Name": "—— ↑↑ ——"
+		},
+		{
+			"Id": "Param10",
+			"GroupId": "ParamGroup2",
+			"Name": "■■■ 角度 ■■■"
+		},
+		{
+			"Id": "ParamAngleX",
+			"GroupId": "ParamGroup2",
+			"Name": "角度 X"
+		},
+		{
+			"Id": "ParamAngleY",
+			"GroupId": "ParamGroup2",
+			"Name": "角度 Y"
+		},
+		{
+			"Id": "ParamAngleZ",
+			"GroupId": "ParamGroup2",
+			"Name": "角度 Z"
+		},
+		{
+			"Id": "Param",
+			"GroupId": "ParamGroup2",
+			"Name": "动态轴"
+		},
+		{
+			"Id": "ParamBodyAngleX",
+			"GroupId": "ParamGroup2",
+			"Name": "身体 X"
+		},
+		{
+			"Id": "ParamBodyAngleY",
+			"GroupId": "ParamGroup2",
+			"Name": "身体 Y"
+		},
+		{
+			"Id": "ParamBodyAngleZ",
+			"GroupId": "ParamGroup2",
+			"Name": "身体 Z"
+		},
+		{
+			"Id": "ParamBodyAngleZ2",
+			"GroupId": "ParamGroup2",
+			"Name": "身体 zz"
+		},
+		{
+			"Id": "Param264",
+			"GroupId": "ParamGroup2",
+			"Name": "前倾物理"
+		},
+		{
+			"Id": "Param7",
+			"GroupId": "ParamGroup3",
+			"Name": "■■■ 眉眼 ■■■"
+		},
+		{
+			"Id": "ParamBrowLY",
+			"GroupId": "ParamGroup3",
+			"Name": "■左眉 上下"
+		},
+		{
+			"Id": "Param8",
+			"GroupId": "ParamGroup3",
+			"Name": "左眉情绪链接"
+		},
+		{
+			"Id": "ParamBrowRY",
+			"GroupId": "ParamGroup3",
+			"Name": "■右眉 上下"
+		},
+		{
+			"Id": "Param9",
+			"GroupId": "ParamGroup3",
+			"Name": "右眉情绪链接"
+		},
+		{
+			"Id": "ParamEyeLOpen",
+			"GroupId": "ParamGroup4",
+			"Name": "■左眼 开闭"
+		},
+		{
+			"Id": "ParamEyeLSmile",
+			"GroupId": "ParamGroup4",
+			"Name": "左眼 微笑"
+		},
+		{
+			"Id": "ParamEyeROpen",
+			"GroupId": "ParamGroup4",
+			"Name": "■右眼 开闭"
+		},
+		{
+			"Id": "ParamEyeRSmile",
+			"GroupId": "ParamGroup4",
+			"Name": "右眼 微笑"
+		},
+		{
+			"Id": "ParamEyeBallX",
+			"GroupId": "ParamGroup4",
+			"Name": "眼球 X"
+		},
+		{
+			"Id": "ParamEyeBallY",
+			"GroupId": "ParamGroup4",
+			"Name": "眼球 Y"
+		},
+		{
+			"Id": "Param11",
+			"GroupId": "ParamGroup4",
+			"Name": "眼眶 X"
+		},
+		{
+			"Id": "Param12",
+			"GroupId": "ParamGroup4",
+			"Name": "眼眶 Y"
+		},
+		{
+			"Id": "Param13",
+			"GroupId": "ParamGroup5",
+			"Name": "■■■ 嘴巴 ■■■"
+		},
+		{
+			"Id": "ParamMouthForm",
+			"GroupId": "ParamGroup5",
+			"Name": "嘴 变形"
+		},
+		{
+			"Id": "ParamMouthOpenY",
+			"GroupId": "ParamGroup5",
+			"Name": "嘴 开闭"
+		},
+		{
+			"Id": "Param16",
+			"GroupId": "ParamGroup5",
+			"Name": "眼眶情绪嘴巴"
+		},
+		{
+			"Id": "Param18",
+			"GroupId": "ParamGroup5",
+			"Name": "嘟嘴"
+		},
+		{
+			"Id": "Param19",
+			"GroupId": "ParamGroup5",
+			"Name": "歪嘴"
+		},
+		{
+			"Id": "Param24",
+			"GroupId": "ParamGroup5",
+			"Name": "歪嘴眼眶"
+		},
+		{
+			"Id": "Param15",
+			"GroupId": "ParamGroup6",
+			"Name": "■■■ 左眼 ■■■"
+		},
+		{
+			"Id": "Param25",
+			"GroupId": "ParamGroup6",
+			"Name": "左眼球大小"
+		},
+		{
+			"Id": "Param26",
+			"GroupId": "ParamGroup6",
+			"Name": "左瞳孔缩放"
+		},
+		{
+			"Id": "Param29",
+			"GroupId": "ParamGroup6",
+			"Name": "左瞳孔y"
+		},
+		{
+			"Id": "Param30",
+			"GroupId": "ParamGroup6",
+			"Name": "左瞳孔2y"
+		},
+		{
+			"Id": "Param31",
+			"GroupId": "ParamGroup6",
+			"Name": "左眼尾物理"
+		},
+		{
+			"Id": "Param115",
+			"GroupId": "ParamGroup6",
+			"Name": "左眼尾物理2"
+		},
+		{
+			"Id": "Param32",
+			"GroupId": "ParamGroup6",
+			"Name": "左睫毛物理"
+		},
+		{
+			"Id": "Param33",
+			"GroupId": "ParamGroup6",
+			"Name": "左睫毛物理2"
+		},
+		{
+			"Id": "Param34",
+			"GroupId": "ParamGroup6",
+			"Name": "左高光 X"
+		},
+		{
+			"Id": "Param35",
+			"GroupId": "ParamGroup6",
+			"Name": "左高光 Y"
+		},
+		{
+			"Id": "Param36",
+			"GroupId": "ParamGroup6",
+			"Name": "左高光旋转"
+		},
+		{
+			"Id": "Param37",
+			"GroupId": "ParamGroup6",
+			"Name": "左高光物理"
+		},
+		{
+			"Id": "Param38",
+			"GroupId": "ParamGroup6",
+			"Name": "左高光物理2"
+		},
+		{
+			"Id": "Param14",
+			"GroupId": "ParamGroup7",
+			"Name": "■■■ 右眼 ■■■"
+		},
+		{
+			"Id": "Param27",
+			"GroupId": "ParamGroup7",
+			"Name": "右眼球大小"
+		},
+		{
+			"Id": "Param28",
+			"GroupId": "ParamGroup7",
+			"Name": "右瞳孔缩放"
+		},
+		{
+			"Id": "Param39",
+			"GroupId": "ParamGroup7",
+			"Name": "右瞳孔y"
+		},
+		{
+			"Id": "Param40",
+			"GroupId": "ParamGroup7",
+			"Name": "右瞳孔2y"
+		},
+		{
+			"Id": "Param41",
+			"GroupId": "ParamGroup7",
+			"Name": "右眼尾物理"
+		},
+		{
+			"Id": "Param116",
+			"GroupId": "ParamGroup7",
+			"Name": "右眼尾物理2"
+		},
+		{
+			"Id": "Param42",
+			"GroupId": "ParamGroup7",
+			"Name": "右睫毛物理"
+		},
+		{
+			"Id": "Param43",
+			"GroupId": "ParamGroup7",
+			"Name": "右睫毛物理2"
+		},
+		{
+			"Id": "Param44",
+			"GroupId": "ParamGroup7",
+			"Name": "右高光 X"
+		},
+		{
+			"Id": "Param45",
+			"GroupId": "ParamGroup7",
+			"Name": "右高光 Y"
+		},
+		{
+			"Id": "Param46",
+			"GroupId": "ParamGroup7",
+			"Name": "右高光旋转"
+		},
+		{
+			"Id": "Param47",
+			"GroupId": "ParamGroup7",
+			"Name": "右高光物理"
+		},
+		{
+			"Id": "Param48",
+			"GroupId": "ParamGroup7",
+			"Name": "右高光物理2"
+		},
+		{
+			"Id": "Param57",
+			"GroupId": "ParamGroup8",
+			"Name": "■■■ 刘海 ■■■"
+		},
+		{
+			"Id": "Param58",
+			"GroupId": "ParamGroup8",
+			"Name": "刘海y"
+		},
+		{
+			"Id": "Param59",
+			"GroupId": "ParamGroup8",
+			"Name": "刘海2y"
+		},
+		{
+			"Id": "Param60",
+			"GroupId": "ParamGroup8",
+			"Name": "中刘海"
+		},
+		{
+			"Id": "Param61",
+			"GroupId": "ParamGroup8",
+			"Name": "参数77"
+		},
+		{
+			"Id": "Param62",
+			"GroupId": "ParamGroup8",
+			"Name": "参数78"
+		},
+		{
+			"Id": "Param63",
+			"GroupId": "ParamGroup8",
+			"Name": "左刘海"
+		},
+		{
+			"Id": "Param64",
+			"GroupId": "ParamGroup8",
+			"Name": "参数80"
+		},
+		{
+			"Id": "Param65",
+			"GroupId": "ParamGroup8",
+			"Name": "参数81"
+		},
+		{
+			"Id": "Param66",
+			"GroupId": "ParamGroup8",
+			"Name": "右刘海"
+		},
+		{
+			"Id": "Param67",
+			"GroupId": "ParamGroup8",
+			"Name": "参数83"
+		},
+		{
+			"Id": "Param68",
+			"GroupId": "ParamGroup8",
+			"Name": "参数84"
+		},
+		{
+			"Id": "Param69",
+			"GroupId": "ParamGroup8",
+			"Name": "左侧发"
+		},
+		{
+			"Id": "Param70",
+			"GroupId": "ParamGroup8",
+			"Name": "参数86"
+		},
+		{
+			"Id": "Param71",
+			"GroupId": "ParamGroup8",
+			"Name": "参数87"
+		},
+		{
+			"Id": "Param72",
+			"GroupId": "ParamGroup8",
+			"Name": "右侧发"
+		},
+		{
+			"Id": "Param73",
+			"GroupId": "ParamGroup8",
+			"Name": "参数89"
+		},
+		{
+			"Id": "Param74",
+			"GroupId": "ParamGroup8",
+			"Name": "参数90"
+		},
+		{
+			"Id": "Param75",
+			"GroupId": "ParamGroup8",
+			"Name": "呆毛"
+		},
+		{
+			"Id": "Param76",
+			"GroupId": "ParamGroup8",
+			"Name": "参数92"
+		},
+		{
+			"Id": "Param77",
+			"GroupId": "ParamGroup8",
+			"Name": "顺毛"
+		},
+		{
+			"Id": "Param78",
+			"GroupId": "ParamGroup8",
+			"Name": "参数94"
+		},
+		{
+			"Id": "Param52",
+			"GroupId": "ParamGroup9",
+			"Name": "■■■ 兽耳 ■■■"
+		},
+		{
+			"Id": "Param162",
+			"GroupId": "ParamGroup9",
+			"Name": "左耳角度"
+		},
+		{
+			"Id": "Param79",
+			"GroupId": "ParamGroup9",
+			"Name": "左耳摆动"
+		},
+		{
+			"Id": "Param80",
+			"GroupId": "ParamGroup9",
+			"Name": "左耳翻转"
+		},
+		{
+			"Id": "Param81",
+			"GroupId": "ParamGroup9",
+			"Name": "左耳一段"
+		},
+		{
+			"Id": "Param82",
+			"GroupId": "ParamGroup9",
+			"Name": "左耳二段"
+		},
+		{
+			"Id": "Param163",
+			"GroupId": "ParamGroup9",
+			"Name": "右耳角度"
+		},
+		{
+			"Id": "Param83",
+			"GroupId": "ParamGroup9",
+			"Name": "右耳摆动"
+		},
+		{
+			"Id": "Param84",
+			"GroupId": "ParamGroup9",
+			"Name": "右耳翻转"
+		},
+		{
+			"Id": "Param85",
+			"GroupId": "ParamGroup9",
+			"Name": "右耳一段"
+		},
+		{
+			"Id": "Param86",
+			"GroupId": "ParamGroup9",
+			"Name": "右耳二段"
+		},
+		{
+			"Id": "Param53",
+			"GroupId": "ParamGroup14",
+			"Name": "■■■ 后发 ■■■"
+		},
+		{
+			"Id": "Param87",
+			"GroupId": "ParamGroup14",
+			"Name": "后发y"
+		},
+		{
+			"Id": "Param88",
+			"GroupId": "ParamGroup14",
+			"Name": "后发2y"
+		},
+		{
+			"Id": "Param89",
+			"GroupId": "ParamGroup14",
+			"Name": "后发物理"
+		},
+		{
+			"Id": "Param90",
+			"GroupId": "ParamGroup14",
+			"Name": "参数106"
+		},
+		{
+			"Id": "Param91",
+			"GroupId": "ParamGroup14",
+			"Name": "左短辫"
+		},
+		{
+			"Id": "Param92",
+			"GroupId": "ParamGroup14",
+			"Name": "参数108"
+		},
+		{
+			"Id": "Param93",
+			"GroupId": "ParamGroup14",
+			"Name": "参数109"
+		},
+		{
+			"Id": "Param94",
+			"GroupId": "ParamGroup14",
+			"Name": "右短辫"
+		},
+		{
+			"Id": "Param21",
+			"GroupId": "ParamGroup14",
+			"Name": "参数172"
+		},
+		{
+			"Id": "Param22",
+			"GroupId": "ParamGroup14",
+			"Name": "参数173"
+		},
+		{
+			"Id": "Param95",
+			"GroupId": "ParamGroup14",
+			"Name": "左马尾"
+		},
+		{
+			"Id": "Param96",
+			"GroupId": "ParamGroup14",
+			"Name": "参数112"
+		},
+		{
+			"Id": "Param97",
+			"GroupId": "ParamGroup14",
+			"Name": "参数113"
+		},
+		{
+			"Id": "Param98",
+			"GroupId": "ParamGroup14",
+			"Name": "参数114"
+		},
+		{
+			"Id": "Param17",
+			"GroupId": "ParamGroup14",
+			"Name": "参数168"
+		},
+		{
+			"Id": "Param99",
+			"GroupId": "ParamGroup14",
+			"Name": "右马尾"
+		},
+		{
+			"Id": "Param100",
+			"GroupId": "ParamGroup14",
+			"Name": "参数116"
+		},
+		{
+			"Id": "Param101",
+			"GroupId": "ParamGroup14",
+			"Name": "参数117"
+		},
+		{
+			"Id": "Param102",
+			"GroupId": "ParamGroup14",
+			"Name": "参数118"
+		},
+		{
+			"Id": "Param20",
+			"GroupId": "ParamGroup14",
+			"Name": "参数169"
+		},
+		{
+			"Id": "Param23",
+			"GroupId": "ParamGroup14",
+			"Name": "蝴蝶结y"
+		},
+		{
+			"Id": "Param156",
+			"GroupId": "ParamGroup14",
+			"Name": "参数173"
+		},
+		{
+			"Id": "Param157",
+			"GroupId": "ParamGroup14",
+			"Name": "单马尾"
+		},
+		{
+			"Id": "Param158",
+			"GroupId": "ParamGroup14",
+			"Name": "参数175"
+		},
+		{
+			"Id": "Param159",
+			"GroupId": "ParamGroup14",
+			"Name": "参数176"
+		},
+		{
+			"Id": "Param160",
+			"GroupId": "ParamGroup14",
+			"Name": "参数177"
+		},
+		{
+			"Id": "Param161",
+			"GroupId": "ParamGroup14",
+			"Name": "参数178"
+		},
+		{
+			"Id": "Param54",
+			"GroupId": "ParamGroup10",
+			"Name": "■■■ 手臂 ■■■"
+		},
+		{
+			"Id": "Param103",
+			"GroupId": "ParamGroup10",
+			"Name": "左大臂"
+		},
+		{
+			"Id": "Param104",
+			"GroupId": "ParamGroup10",
+			"Name": "左小臂"
+		},
+		{
+			"Id": "Param106",
+			"GroupId": "ParamGroup10",
+			"Name": "左手"
+		},
+		{
+			"Id": "Param109",
+			"GroupId": "ParamGroup10",
+			"Name": "左手物理"
+		},
+		{
+			"Id": "Param105",
+			"GroupId": "ParamGroup10",
+			"Name": "右大臂"
+		},
+		{
+			"Id": "Param107",
+			"GroupId": "ParamGroup10",
+			"Name": "右小臂"
+		},
+		{
+			"Id": "Param108",
+			"GroupId": "ParamGroup10",
+			"Name": "右手"
+		},
+		{
+			"Id": "Param110",
+			"GroupId": "ParamGroup10",
+			"Name": "右手物理"
+		},
+		{
+			"Id": "Param242",
+			"GroupId": "ParamGroup10",
+			"Name": "打游戏手物理"
+		},
+		{
+			"Id": "Param243",
+			"GroupId": "ParamGroup10",
+			"Name": "打游戏手物理"
+		},
+		{
+			"Id": "Param249",
+			"GroupId": "ParamGroup10",
+			"Name": "比耶手指"
+		},
+		{
+			"Id": "Param250",
+			"GroupId": "ParamGroup10",
+			"Name": "比耶手指"
+		},
+		{
+			"Id": "Param251",
+			"GroupId": "ParamGroup10",
+			"Name": "唱歌手指"
+		},
+		{
+			"Id": "Param56",
+			"GroupId": "ParamGroup11",
+			"Name": "■■■ 腿 ■■■"
+		},
+		{
+			"Id": "Param234",
+			"GroupId": "ParamGroup11",
+			"Name": "腿环翅膀"
+		},
+		{
+			"Id": "Param235",
+			"GroupId": "ParamGroup11",
+			"Name": "参数252"
+		},
+		{
+			"Id": "Param236",
+			"GroupId": "ParamGroup11",
+			"Name": "鞋带"
+		},
+		{
+			"Id": "Param237",
+			"GroupId": "ParamGroup11",
+			"Name": "参数254"
+		},
+		{
+			"Id": "Param238",
+			"GroupId": "ParamGroup11",
+			"Name": "小狐狸脸"
+		},
+		{
+			"Id": "Param239",
+			"GroupId": "ParamGroup11",
+			"Name": "参数256"
+		},
+		{
+			"Id": "Param240",
+			"GroupId": "ParamGroup11",
+			"Name": "小狐狸脸Q弹"
+		},
+		{
+			"Id": "Param241",
+			"GroupId": "ParamGroup11",
+			"Name": "参数258"
+		},
+		{
+			"Id": "Param55",
+			"GroupId": "ParamGroup12",
+			"Name": "■■■ 上身 ■■■"
+		},
+		{
+			"Id": "Param117",
+			"GroupId": "ParamGroup12",
+			"Name": "胸x"
+		},
+		{
+			"Id": "Param118",
+			"GroupId": "ParamGroup12",
+			"Name": "胸y"
+		},
+		{
+			"Id": "Param119",
+			"GroupId": "ParamGroup12",
+			"Name": "参数136"
+		},
+		{
+			"Id": "Param167",
+			"GroupId": "ParamGroup12",
+			"Name": "衣领物理"
+		},
+		{
+			"Id": "Param168",
+			"GroupId": "ParamGroup12",
+			"Name": "参数185"
+		},
+		{
+			"Id": "Param111",
+			"GroupId": "ParamGroup12",
+			"Name": "外套y"
+		},
+		{
+			"Id": "Param112",
+			"GroupId": "ParamGroup12",
+			"Name": "外套2y"
+		},
+		{
+			"Id": "Param169",
+			"GroupId": "ParamGroup12",
+			"Name": "小蝴蝶结"
+		},
+		{
+			"Id": "Param170",
+			"GroupId": "ParamGroup12",
+			"Name": "参数187"
+		},
+		{
+			"Id": "Param172",
+			"GroupId": "ParamGroup12",
+			"Name": "参数187"
+		},
+		{
+			"Id": "Param171",
+			"GroupId": "ParamGroup12",
+			"Name": "大蝴蝶结"
+		},
+		{
+			"Id": "Param173",
+			"GroupId": "ParamGroup12",
+			"Name": "参数190"
+		},
+		{
+			"Id": "Param174",
+			"GroupId": "ParamGroup12",
+			"Name": "参数191"
+		},
+		{
+			"Id": "Param175",
+			"GroupId": "ParamGroup12",
+			"Name": "帽子物理"
+		},
+		{
+			"Id": "Param176",
+			"GroupId": "ParamGroup12",
+			"Name": "参数193"
+		},
+		{
+			"Id": "Param178",
+			"GroupId": "ParamGroup12",
+			"Name": "外斗篷"
+		},
+		{
+			"Id": "Param179",
+			"GroupId": "ParamGroup12",
+			"Name": "参数196"
+		},
+		{
+			"Id": "Param180",
+			"GroupId": "ParamGroup12",
+			"Name": "内斗篷物理"
+		},
+		{
+			"Id": "Param181",
+			"GroupId": "ParamGroup12",
+			"Name": "参数198"
+		},
+		{
+			"Id": "Param182",
+			"GroupId": "ParamGroup12",
+			"Name": "参数199"
+		},
+		{
+			"Id": "Param49",
+			"GroupId": "ParamGroup13",
+			"Name": "■■■ 裙子 ■■■"
+		},
+		{
+			"Id": "Param113",
+			"GroupId": "ParamGroup13",
+			"Name": "裙子y"
+		},
+		{
+			"Id": "Param114",
+			"GroupId": "ParamGroup13",
+			"Name": "裙子2y"
+		},
+		{
+			"Id": "Param219",
+			"GroupId": "ParamGroup13",
+			"Name": "裙子物理"
+		},
+		{
+			"Id": "Param220",
+			"GroupId": "ParamGroup13",
+			"Name": "参数237"
+		},
+		{
+			"Id": "Param221",
+			"GroupId": "ParamGroup13",
+			"Name": "参数238"
+		},
+		{
+			"Id": "Param222",
+			"GroupId": "ParamGroup13",
+			"Name": "参数239"
+		},
+		{
+			"Id": "Param223",
+			"GroupId": "ParamGroup13",
+			"Name": "报纸物理"
+		},
+		{
+			"Id": "Param224",
+			"GroupId": "ParamGroup13",
+			"Name": "参数241"
+		},
+		{
+			"Id": "Param225",
+			"GroupId": "ParamGroup13",
+			"Name": "报纸头物理"
+		},
+		{
+			"Id": "Param226",
+			"GroupId": "ParamGroup13",
+			"Name": "参数243"
+		},
+		{
+			"Id": "Param227",
+			"GroupId": "ParamGroup13",
+			"Name": "绑带"
+		},
+		{
+			"Id": "Param228",
+			"GroupId": "ParamGroup13",
+			"Name": "参数245"
+		},
+		{
+			"Id": "Param229",
+			"GroupId": "ParamGroup13",
+			"Name": "报桶晃动"
+		},
+		{
+			"Id": "Param230",
+			"GroupId": "ParamGroup13",
+			"Name": "参数247"
+		},
+		{
+			"Id": "Param231",
+			"GroupId": "ParamGroup13",
+			"Name": "口袋盖"
+		},
+		{
+			"Id": "Param232",
+			"GroupId": "ParamGroup13",
+			"Name": "参数249"
+		},
+		{
+			"Id": "Param233",
+			"GroupId": "ParamGroup13",
+			"Name": "参数250"
+		},
+		{
+			"Id": "Param50",
+			"GroupId": "ParamGroup15",
+			"Name": "■■■ 按键 ■■■"
+		},
+		{
+			"Id": "Param143",
+			"GroupId": "ParamGroup15",
+			"Name": "晕晕眼旋转"
+		},
+		{
+			"Id": "Param144",
+			"GroupId": "ParamGroup15",
+			"Name": "智障眼旋转"
+		},
+		{
+			"Id": "Param145",
+			"GroupId": "ParamGroup15",
+			"Name": "按键眼大小"
+		},
+		{
+			"Id": "Param146",
+			"GroupId": "ParamGroup15",
+			"Name": "按键眼弹"
+		},
+		{
+			"Id": "Param147",
+			"GroupId": "ParamGroup15",
+			"Name": "花花旋转"
+		},
+		{
+			"Id": "Param148",
+			"GroupId": "ParamGroup15",
+			"Name": "黑线"
+		},
+		{
+			"Id": "Param149",
+			"GroupId": "ParamGroup15",
+			"Name": "金钱眼"
+		},
+		{
+			"Id": "Param150",
+			"GroupId": "ParamGroup15",
+			"Name": "心心闪烁"
+		},
+		{
+			"Id": "Param151",
+			"GroupId": "ParamGroup15",
+			"Name": "心心闪烁"
+		},
+		{
+			"Id": "Param152",
+			"GroupId": "ParamGroup15",
+			"Name": "流汗"
+		},
+		{
+			"Id": "Param153",
+			"GroupId": "ParamGroup15",
+			"Name": "汗珠物理"
+		},
+		{
+			"Id": "Param154",
+			"GroupId": "ParamGroup15",
+			"Name": "委屈物理"
+		},
+		{
+			"Id": "Param155",
+			"GroupId": "ParamGroup15",
+			"Name": "流泪"
+		},
+		{
+			"Id": "Param244",
+			"GroupId": "ParamGroup15",
+			"Name": "抱尾巴物理"
+		},
+		{
+			"Id": "Param245",
+			"GroupId": "ParamGroup15",
+			"Name": "参数267"
+		},
+		{
+			"Id": "Param246",
+			"GroupId": "ParamGroup15",
+			"Name": "参数268"
+		},
+		{
+			"Id": "Param247",
+			"GroupId": "ParamGroup15",
+			"Name": "参数269"
+		},
+		{
+			"Id": "Param248",
+			"GroupId": "ParamGroup15",
+			"Name": "掏耳棒"
+		},
+		{
+			"Id": "Param252",
+			"GroupId": "ParamGroup15",
+			"Name": "- 麦克风 -"
+		},
+		{
+			"Id": "Param253",
+			"GroupId": "ParamGroup15",
+			"Name": "花花"
+		},
+		{
+			"Id": "Param254",
+			"GroupId": "ParamGroup15",
+			"Name": "蝴蝶结"
+		},
+		{
+			"Id": "Param255",
+			"GroupId": "ParamGroup15",
+			"Name": "参数277"
+		},
+		{
+			"Id": "Param256",
+			"GroupId": "ParamGroup15",
+			"Name": "小花"
+		},
+		{
+			"Id": "Param257",
+			"GroupId": "ParamGroup15",
+			"Name": "参数279"
+		},
+		{
+			"Id": "Param258",
+			"GroupId": "ParamGroup15",
+			"Name": "麦克风水"
+		},
+		{
+			"Id": "Param259",
+			"GroupId": "ParamGroup15",
+			"Name": "参数281"
+		},
+		{
+			"Id": "Param260",
+			"GroupId": "ParamGroup15",
+			"Name": "小云"
+		},
+		{
+			"Id": "Param261",
+			"GroupId": "ParamGroup15",
+			"Name": "参数283"
+		},
+		{
+			"Id": "Param51",
+			"GroupId": "ParamGroup16",
+			"Name": "■■■ 饰品 ■■■"
+		},
+		{
+			"Id": "Param164",
+			"GroupId": "ParamGroup16",
+			"Name": "颈环"
+		},
+		{
+			"Id": "Param165",
+			"GroupId": "ParamGroup16",
+			"Name": "参数182"
+		},
+		{
+			"Id": "Param166",
+			"GroupId": "ParamGroup16",
+			"Name": "参数183"
+		},
+		{
+			"Id": "Param177",
+			"GroupId": "ParamGroup16",
+			"Name": "落花"
+		},
+		{
+			"Id": "Param195",
+			"GroupId": "ParamGroup16",
+			"Name": "兔子包"
+		},
+		{
+			"Id": "Param196",
+			"GroupId": "ParamGroup16",
+			"Name": "包带后"
+		},
+		{
+			"Id": "Param197",
+			"GroupId": "ParamGroup16",
+			"Name": "参数214"
+		},
+		{
+			"Id": "Param198",
+			"GroupId": "ParamGroup16",
+			"Name": "挂件"
+		},
+		{
+			"Id": "Param199",
+			"GroupId": "ParamGroup16",
+			"Name": "参数216"
+		},
+		{
+			"Id": "Param200",
+			"GroupId": "ParamGroup16",
+			"Name": "参数217"
+		},
+		{
+			"Id": "Param202",
+			"GroupId": "ParamGroup16",
+			"Name": "参数219"
+		},
+		{
+			"Id": "Param203",
+			"GroupId": "ParamGroup16",
+			"Name": "参数220"
+		},
+		{
+			"Id": "Param201",
+			"GroupId": "ParamGroup16",
+			"Name": "兔子包Q弹"
+		},
+		{
+			"Id": "Param204",
+			"GroupId": "ParamGroup16",
+			"Name": "参数221"
+		},
+		{
+			"Id": "Param205",
+			"GroupId": "ParamGroup16",
+			"Name": "兔子包物理"
+		},
+		{
+			"Id": "Param206",
+			"GroupId": "ParamGroup16",
+			"Name": "参数223"
+		},
+		{
+			"Id": "Param207",
+			"GroupId": "ParamGroup16",
+			"Name": "兔子包耳朵"
+		},
+		{
+			"Id": "Param208",
+			"GroupId": "ParamGroup16",
+			"Name": "参数225"
+		},
+		{
+			"Id": "Param209",
+			"GroupId": "ParamGroup16",
+			"Name": "背包狐狸头"
+		},
+		{
+			"Id": "Param210",
+			"GroupId": "ParamGroup16",
+			"Name": "背包狐狸物理"
+		},
+		{
+			"Id": "Param211",
+			"GroupId": "ParamGroup16",
+			"Name": "参数228"
+		},
+		{
+			"Id": "Param212",
+			"GroupId": "ParamGroup16",
+			"Name": "背包狐Q弹"
+		},
+		{
+			"Id": "Param213",
+			"GroupId": "ParamGroup16",
+			"Name": "参数230"
+		},
+		{
+			"Id": "Param214",
+			"GroupId": "ParamGroup16",
+			"Name": "狐爪"
+		},
+		{
+			"Id": "Param215",
+			"GroupId": "ParamGroup16",
+			"Name": "狐尾"
+		},
+		{
+			"Id": "Param216",
+			"GroupId": "ParamGroup16",
+			"Name": "参数233"
+		},
+		{
+			"Id": "Param217",
+			"GroupId": "ParamGroup16",
+			"Name": "小狐耳"
+		},
+		{
+			"Id": "Param218",
+			"GroupId": "ParamGroup16",
+			"Name": "参数235"
+		},
+		{
+			"Id": "Param183",
+			"GroupId": "ParamGroup17",
+			"Name": "■■■ 小宠 ■■■"
+		},
+		{
+			"Id": "Param184",
+			"GroupId": "ParamGroup17",
+			"Name": "- 肩上狐 -"
+		},
+		{
+			"Id": "Param185",
+			"GroupId": "ParamGroup17",
+			"Name": "狐头"
+		},
+		{
+			"Id": "Param186",
+			"GroupId": "ParamGroup17",
+			"Name": "参数203"
+		},
+		{
+			"Id": "Param193",
+			"GroupId": "ParamGroup17",
+			"Name": "参数210"
+		},
+		{
+			"Id": "Param187",
+			"GroupId": "ParamGroup17",
+			"Name": "小狐耳"
+		},
+		{
+			"Id": "Param188",
+			"GroupId": "ParamGroup17",
+			"Name": "参数205"
+		},
+		{
+			"Id": "Param189",
+			"GroupId": "ParamGroup17",
+			"Name": "小狐爪"
+		},
+		{
+			"Id": "Param190",
+			"GroupId": "ParamGroup17",
+			"Name": "参数207"
+		},
+		{
+			"Id": "Param191",
+			"GroupId": "ParamGroup17",
+			"Name": "小狐尾"
+		},
+		{
+			"Id": "Param192",
+			"GroupId": "ParamGroup17",
+			"Name": "参数209"
+		},
+		{
+			"Id": "Param194",
+			"GroupId": "ParamGroup17",
+			"Name": "参数211"
+		},
+		{
+			"Id": "Param_Angle_Rotation_1_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[0]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_2_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[1]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_3_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[2]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_4_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[3]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_5_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[4]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_6_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[5]尾巴"
+		},
+		{
+			"Id": "Param_Angle_Rotation_7_ArtMesh443",
+			"GroupId": "ParamGroup18",
+			"Name": "[6]尾巴"
+		}
+	],
+	"ParameterGroups": [
+		{
+			"Id": "ParamGroup",
+			"GroupId": "",
+			"Name": "按键"
+		},
+		{
+			"Id": "ParamGroup2",
+			"GroupId": "",
+			"Name": "xyz"
+		},
+		{
+			"Id": "ParamGroup3",
+			"GroupId": "",
+			"Name": "眉"
+		},
+		{
+			"Id": "ParamGroup4",
+			"GroupId": "",
+			"Name": "眼"
+		},
+		{
+			"Id": "ParamGroup5",
+			"GroupId": "",
+			"Name": "嘴"
+		},
+		{
+			"Id": "ParamGroup6",
+			"GroupId": "",
+			"Name": "左眼 [物理]"
+		},
+		{
+			"Id": "ParamGroup7",
+			"GroupId": "",
+			"Name": "右眼 [物理]"
+		},
+		{
+			"Id": "ParamGroup8",
+			"GroupId": "",
+			"Name": "刘海 [物理]"
+		},
+		{
+			"Id": "ParamGroup9",
+			"GroupId": "",
+			"Name": "兽耳 [物理]"
+		},
+		{
+			"Id": "ParamGroup14",
+			"GroupId": "",
+			"Name": "后发 [物理]"
+		},
+		{
+			"Id": "ParamGroup10",
+			"GroupId": "",
+			"Name": "手臂 [物理]"
+		},
+		{
+			"Id": "ParamGroup11",
+			"GroupId": "",
+			"Name": "双腿 [物理]"
+		},
+		{
+			"Id": "ParamGroup12",
+			"GroupId": "",
+			"Name": "上身 [物理]"
+		},
+		{
+			"Id": "ParamGroup13",
+			"GroupId": "",
+			"Name": "裙子 [物理]"
+		},
+		{
+			"Id": "ParamGroup15",
+			"GroupId": "",
+			"Name": "按键 [物理]"
+		},
+		{
+			"Id": "ParamGroup16",
+			"GroupId": "",
+			"Name": "饰品 [物理]"
+		},
+		{
+			"Id": "ParamGroup17",
+			"GroupId": "",
+			"Name": "小宠"
+		},
+		{
+			"Id": "ParamGroup18",
+			"GroupId": "",
+			"Name": "尾巴"
+		}
+	],
+	"Parts": [
+		{
+			"Id": "Part61",
+			"Name": "002 量贩秋日小信差.psd"
+		},
+		{
+			"Id": "Part2",
+			"Name": "动作"
+		},
+		{
+			"Id": "Part9",
+			"Name": "表情"
+		},
+		{
+			"Id": "Part65",
+			"Name": "刘海变形器"
+		},
+		{
+			"Id": "Part22",
+			"Name": "刘海"
+		},
+		{
+			"Id": "Part23",
+			"Name": "刘海 副本"
+		},
+		{
+			"Id": "Part64",
+			"Name": "脑袋变形器"
+		},
+		{
+			"Id": "Part24",
+			"Name": "脑袋"
+		},
+		{
+			"Id": "Part29",
+			"Name": "兽耳"
+		},
+		{
+			"Id": "Part26",
+			"Name": "外套按键"
+		},
+		{
+			"Id": "Part30",
+			"Name": "外套"
+		},
+		{
+			"Id": "Part39",
+			"Name": "裙子"
+		},
+		{
+			"Id": "Part43",
+			"Name": "上衣"
+		},
+		{
+			"Id": "Part44",
+			"Name": "身体"
+		},
+		{
+			"Id": "Part52",
+			"Name": "身后"
+		},
+		{
+			"Id": "Part54",
+			"Name": "短卷发"
+		},
+		{
+			"Id": "Part59",
+			"Name": "双高马尾"
+		},
+		{
+			"Id": "Part63",
+			"Name": "后脑勺"
+		},
+		{
+			"Id": "Part58",
+			"Name": "单马尾"
+		},
+		{
+			"Id": "ArtMesh443_Skinning4",
+			"Name": "尾巴(蒙皮)"
+		},
+		{
+			"Id": "Part49",
+			"Name": "尾巴(旋转)"
+		},
+		{
+			"Id": "ArtMesh443_Skinning3",
+			"Name": "尾巴(蒙皮)"
+		},
+		{
+			"Id": "Part46",
+			"Name": "尾巴(旋转)"
+		},
+		{
+			"Id": "ArtMesh443_Skinning2",
+			"Name": "尾巴(蒙皮)"
+		},
+		{
+			"Id": "Part13",
+			"Name": "尾巴(旋转)"
+		},
+		{
+			"Id": "ArtMesh443_Skinning",
+			"Name": "尾巴(蒙皮)"
+		},
+		{
+			"Id": "Part11",
+			"Name": "尾巴(旋转)"
+		},
+		{
+			"Id": "Part",
+			"Name": "变形器"
+		},
+		{
+			"Id": "Part3",
+			"Name": "打游戏"
+		},
+		{
+			"Id": "Part4",
+			"Name": "抱尾巴"
+		},
+		{
+			"Id": "ASMR",
+			"Name": "ASMR"
+		},
+		{
+			"Id": "Part5",
+			"Name": "比心"
+		},
+		{
+			"Id": "Part6",
+			"Name": "比耶"
+		},
+		{
+			"Id": "Part7",
+			"Name": "唱歌"
+		},
+		{
+			"Id": "Part10",
+			"Name": "猫眼"
+		},
+		{
+			"Id": "Part12",
+			"Name": "晕晕眼"
+		},
+		{
+			"Id": "Part14",
+			"Name": "花花眼"
+		},
+		{
+			"Id": "Part15",
+			"Name": "流汗"
+		},
+		{
+			"Id": "Part16",
+			"Name": "黑脸"
+		},
+		{
+			"Id": "Part17",
+			"Name": "金钱眼"
+		},
+		{
+			"Id": "Part18",
+			"Name": "委屈哭哭"
+		},
+		{
+			"Id": "Part20",
+			"Name": "星星闪烁"
+		},
+		{
+			"Id": "Part21",
+			"Name": "心心闪烁"
+		},
+		{
+			"Id": "Part25",
+			"Name": "左眼"
+		},
+		{
+			"Id": "Part27",
+			"Name": "嘴巴"
+		},
+		{
+			"Id": "Part31",
+			"Name": "肩膀狐"
+		},
+		{
+			"Id": "Part32",
+			"Name": "花"
+		},
+		{
+			"Id": "Part33",
+			"Name": "蝴蝶结"
+		},
+		{
+			"Id": "Part34",
+			"Name": "斜挎包"
+		},
+		{
+			"Id": "Part40",
+			"Name": "腰包"
+		},
+		{
+			"Id": "Part42",
+			"Name": "口袋"
+		},
+		{
+			"Id": "Part45",
+			"Name": "颈环"
+		},
+		{
+			"Id": "Part48",
+			"Name": "左鞋带小狐狸"
+		},
+		{
+			"Id": "Part47",
+			"Name": "右鞋带小狐狸"
+		},
+		{
+			"Id": "Part50",
+			"Name": "左手"
+		},
+		{
+			"Id": "Part51",
+			"Name": "右手"
+		},
+		{
+			"Id": "Part53",
+			"Name": "狐身"
+		},
+		{
+			"Id": "Part55",
+			"Name": "右短发辫子"
+		},
+		{
+			"Id": "Part56",
+			"Name": "左短发辫子"
+		},
+		{
+			"Id": "Part57",
+			"Name": "短卷"
+		},
+		{
+			"Id": "Part60",
+			"Name": "蝴蝶结"
+		},
+		{
+			"Id": "Part62",
+			"Name": "右马尾"
+		},
+		{
+			"Id": "Part8",
+			"Name": "麦克风"
+		},
+		{
+			"Id": "Part19",
+			"Name": "眼泪"
+		},
+		{
+			"Id": "Part28",
+			"Name": "口腔"
+		},
+		{
+			"Id": "Part35",
+			"Name": "背包狐狸"
+		},
+		{
+			"Id": "Part36",
+			"Name": "包挂"
+		},
+		{
+			"Id": "Part37",
+			"Name": "狐狸包包"
+		},
+		{
+			"Id": "Part41",
+			"Name": "报桶"
+		},
+		{
+			"Id": "Part38",
+			"Name": "耳朵"
+		}
+	]
+}

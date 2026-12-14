@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>销售数据分析系统 · 前端</title>
+
+<!--
+=========================================================================
+  这个文件的作用
+  1. Django 提供首页文件和 JSON 接口，浏览器负责页面交互与绘图
+  2. 本文件负责：发请求 → 拿到 JSON → 交给 ECharts 画图
+  3. 两者通过 HTTP 通信，这就是"前后端分离"
+
+  明天如何使用
+  1. 先启动后端：在 D:\projectspaces\pythonProject1\detect 目录下
+     python manage.py runserver 8000
+  2. 浏览器访问 http://127.0.0.1:8000/
+  3. 打开 F12 → Console，页面上的任何红字都能在这里看到完整报错
+=========================================================================
+-->
+
+<!-- ECharts 5.5：画图库。第一个 CDN 挂了会自动换第二个 -->
+<script src="/static/echarts.min.js"
+        onerror="this.onerror=null;this.src='https://cdn.bootcdn.net/ajax/libs/echarts/5.5.0/echarts.min.js'"></script>
+
+<!-- Live2D 依赖 -->
+<script src="https://cdn.jsdelivr.net/npm/pixi.js@6.5.10/dist/browser/pixi.min.js"></script>
+<script src="https://cubism.live2d.com/sdk-web/cubismcore/live2dcubismcore.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pixi-live2d-display@0.4.0/dist/cubism4.min.js"></script>
+
+<style>
+  * { box-sizing: border-box; }
+
+
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .subtitle { font-size: 13px; color: #8b949e; margin-bottom: 18px; }
+
+  .card {
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+    padding: 18px; margin-bottom: 16px;
+  }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+  input {
+    padding: 8px 10px; border: 1px solid #d0d7de; border-radius: 6px;
+    font-size: 14px; width: 250px; outline: none;
+  }
+  input:focus { border-color: #1890ff; }
+
+  button {
+    padding: 8px 16px; border: 1px solid #1890ff; background: #1890ff;
+    color: #fff; border-radius: 6px; font-size: 14px; cursor: pointer;
+    transition: opacity .15s;
+  }
+  button.ghost { background: #fff; color: #1890ff; }
+  button:hover { opacity: .85; }
+
+  /* 状态条：绿色=后端连上了，红色=没连上。明天调 bug 全靠这一行 */
+  #status {
+    padding: 8px 12px; border-radius: 6px; font-size: 13px;
+    background: #f6f6f6; color: #575757; margin-bottom: 16px;
+  }
+  #status.ok { background: #f6ffed; color: #389e0d; }
+  #status.bad { background: #fff2f0; color: #cf1322; }
+
+  #chart { width: 100%; height: 420px; }
+  .tip { font-size: 12px; color: #8b949e; margin-top: 10px; line-height: 1.7; }
+  .result { margin-left: 8px; font-size: 14px; }
+  .result.ok { color: #389e0d; }
+  .result.bad { color: #cf1322; }
+
+:root{--pink:#c64a7f;--ink:#44303d;--muted:#997e8e}body{background:#fcf5f8;color:var(--ink);padding:0;font-family:"Microsoft YaHei",sans-serif}h1{font-size:34px;letter-spacing:-1px;margin:10px 0 12px}.subtitle{color:var(--muted);font-size:14px;margin-bottom:30px;line-height:1.8}.brand{padding:23px max(5vw,24px);background:#fff;border-bottom:1px solid #efdce5;display:flex;justify-content:space-between;align-items:center}.brand strong{font-size:25px;letter-spacing:-1px;color:#ad3c70}.brand small{font-size:11px;letter-spacing:2px;color:var(--muted)}.brand span{color:var(--muted);font-size:12px}.eyebrow{color:var(--pink);font-size:11px;letter-spacing:2px;font-weight:bold}.card{background:#fff;border:1px solid #efdce5;border-radius:22px;box-shadow:0 15px 50px #863c5910;padding:25px;margin-bottom:24px}button{border:0;background:var(--pink);border-radius:11px;padding:11px 17px}button.ghost{background:#fcf1f6;color:#ad4c76;border:1px solid #eed2df}button:hover{opacity:.9}button:disabled{opacity:.5;cursor:wait}input{border-color:#ecd8e2;background:#fffafd;border-radius:11px;padding:11px;color:var(--ink)}input:focus{border-color:var(--pink)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #edb7ce;outline-offset:3px}.tip{color:#a08696;line-height:1.8}#status{background:#f5e8ef;border-radius:10px;color:#936479;display:inline-block;margin-bottom:25px}#status.ok{background:#f6e6ef;color:#9a476e}#chart{height:410px}.section-title{font-size:19px;margin:0 0 7px}.section-desc{font-size:12px;color:var(--muted);margin:0 0 20px}.workspace-note{color:#a88c9d;font-size:11px;margin:15px 0}.launcher{position:fixed;bottom:28px;right:28px;z-index:20;border-radius:40px;box-shadow:0 10px 35px #bb4a8140;padding:15px 23px;display:flex;align-items:center;gap:10px}.launcher b{font-size:24px}.chat-window{position:fixed;right:28px;bottom:102px;width:390px;height:min(590px,calc(100dvh - 125px));background:white;border:1px solid #efcfdf;border-radius:24px;box-shadow:0 20px 70px #61334a30;z-index:30;display:flex;flex-direction:column;overflow:hidden}[hidden]{display:none!important}.chat-head{background:linear-gradient(115deg,#c64a7f,#df85aa);color:white;padding:20px;display:flex;gap:12px;align-items:center}.chat-head b{font-size:27px}.chat-head strong{font-size:16px}.chat-head small{display:block;opacity:.9;font-size:11px;margin-top:5px}.chat-close{margin-left:auto;background:#ffffff25;font-size:23px;width:34px;height:34px;padding:0;border-radius:10px}.messages{flex:1;overflow:auto;min-height:0;padding:20px;background:linear-gradient(#fff8fb,#fff)}.message{max-width:94%;padding:12px 15px;border-radius:16px;line-height:1.85;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:14px}.message.assistant{background:#f7ebf1;color:#694457;border-top-left-radius:4px}.message.user{background:var(--pink);color:white;margin-left:auto;border-bottom-right-radius:4px}.message.error{background:#fff0f1;color:#a63250}.suggestions{display:grid;gap:9px;margin:16px 0}.suggestions button{background:#fff;border:1px solid #edcfdd;color:#a25277;text-align:left;font-size:12px;padding:11px}.chat-note{font-size:10px;color:var(--muted);line-height:1.8}.composer{padding:14px;border-top:1px solid #f0dfe7;background:#fff}.composer-row{display:flex;gap:8px;align-items:end}.composer textarea{flex:1;min-width:0;resize:none;border:1px solid #ecd6e1;background:#fffafd;border-radius:12px;padding:11px;font:inherit;font-size:13px;line-height:1.5;color:var(--ink)}.composer button{padding:12px}#chatStatus{font-size:10px;color:var(--muted);margin:8px 0 0;min-height:14px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(min-width:950px){.wrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0 24px}.wrap>h1,.wrap>.subtitle,.wrap>.eyebrow,.wrap>#status,.workspace-note{grid-column:1/-1}
+  .email-card{grid-column:2;grid-row:5;max-width: 460px;margin: 50px auto;}.email-card .row{display:flex;flex-direction:column;align-items:stretch}.email-card input{width:100%}.chart-card{grid-column:1;grid-row:5}.email-card .result{margin:5px 0}.email-card .tip{margin-top:22px;background:#faf0f5;padding:15px;border-radius:12px}}@media(max-width:600px){.wrap{padding:28px 16px 100px}h1{font-size:27px}.card{padding:20px}.brand{padding:18px}.brand span{display:none}.chat-window{right:12px;bottom:88px;width:calc(100vw - 24px);height:min(580px,calc(100dvh - 110px))}.launcher{bottom:20px;right:16px}.row input{width:100%}#chart{height:330px}}
+
+
+.wrap{display:block;max-width:1160px}.email-card{max-width:460px;margin:30px auto}.email-card .row{display:flex;flex-direction:column;align-items:stretch}.email-card input{width:100%}.email-card .result{margin:8px 0}.account{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.account span{overflow-wrap:anywhere;color:var(--muted)}
+    /* 图表网格布局 */
+.chart-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 默认两列等宽 */
+  gap: 16px;
+  margin-top: 15px;
+}
+.chart-box {
+  background: #fff;
+  border: 1px solid #efdce5;
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 4px 15px #863c5908;
+  display: flex;
+  flex-direction: column;
+}
+.chart-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: var(--pink);
+  margin-bottom: 10px;
+  padding-left: 10px;
+  border-left: 3px solid var(--pink);
+}
+.echarts-container {
+  width: 100%;
+  height: 350px; /* 每个图表的高度 */
+}
+
+/* KPI 卡片布局 */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4列等宽 */
+  gap: 16px;
+  margin: 20px 0 25px 0;
+}
+.kpi-card {
+  background: linear-gradient(135deg, #fffafd, #fcf1f6); /* 微微的粉色渐变 */
+  border: 1px solid #efdce5;
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 4px 15px #863c5908;
+  transition: transform 0.2s;
+}
+.kpi-card:hover {
+  transform: translateY(-3px); /* 鼠标悬浮时的微动效 */
+  box-shadow: 0 8px 20px #863c5915;
+}
+.kpi-card h3 {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px 0;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+.kpi-card p {
+  font-size: 26px;
+  font-weight: bold;
+  color: var(--pink);
+  margin: 0;
+  font-family: "Microsoft YaHei", sans-serif;
+}
+
+/* 响应式：小屏幕变成两列 */
+@media (max-width: 900px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+/* ==================== 悬浮球样式 ==================== */
+.fab-container {
+  position: fixed;
+  right: 30px;
+  bottom: 40px;
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, #c64a7f, #e48eb1);
+  border-radius: 50%;
+  box-shadow: 0 8px 25px rgba(198, 74, 127, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 9999;
+  transition: transform 0.2s, box-shadow 0.2s;
+  user-select: none; /* 防止拖拽时选中文字 */
+}
+.fab-container:hover {
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(198, 74, 127, 0.6);
+}
+.fab-container:active {
+  cursor: grabbing;
+}
+.fab-icon {
+  color: white;
+  font-size: 28px;
+  pointer-events: none; /* 让鼠标事件穿透图标，直接作用于外层容器 */
+}
+
+/* ==================== 大尺寸抽屉样式 ==================== */
+.chat-drawer {
+  position: fixed;
+  top: 0;
+  right: -500px; /* 配合宽度，确保隐藏 */
+  width: 380px; /* 从 480px 缩小到 380px */
+  height: 100vh;
+  background: #ffffff;
+  box-shadow: -10px 0 40px rgba(0,0,0,0.1);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.chat-drawer.open {
+  right: 0;
+}
+
+.chat-head {
+  background: linear-gradient(115deg, #c64a7f, #df85aa);
+  color: white;
+  padding: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.chat-close {
+  margin-left: auto;
+  background: rgba(255,255,255,0.2);
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 12px;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.chat-close:hover {
+  background: rgba(255,255,255,0.4);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background: #faf8f9;
+}
+
+.message {
+  max-width: 85%;
+  padding: 14px 18px;
+  border-radius: 18px;
+  line-height: 1.6;
+  font-size: 14px;
+  white-space: pre-wrap;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+.message.assistant {
+  background: #fff;
+  color: #333;
+  border: 1px solid #f0e6eb;
+  border-top-left-radius: 4px;
+}
+.message.user {
+  background: var(--pink);
+  color: white;
+  margin-left: auto;
+  border-bottom-right-radius: 4px;
+}
+.message.error {
+  background: #fff0f1;
+  color: #a63250;
+  border: 1px solid #ffcbd4;
+}
+
+.composer {
+  padding: 20px;
+  background: #fff;
+  border-top: 1px solid #f0e6eb;
+}
+.composer-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+.composer textarea {
+  flex: 1;
+  min-height: 60px;
+  max-height: 150px;
+  resize: none;
+  border: 1px solid #ecd6e1;
+  background: #faf8f9;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.composer textarea:focus {
+  border-color: var(--pink);
+}
+.composer button {
+  background: var(--pink);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 移动端适配 */
+@media (max-width: 600px) {
+  .chat-drawer { width: 100vw; right: -100vw; }
+  .fab-container { right: 20px; bottom: 20px; width: 50px; height: 50px; }
+}
+
+/* ==================== 全新管理系统布局 ==================== */
+body {
+  margin: 0; padding: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: #fcf5f8; /* 浅粉色背景 */
+  color: var(--ink);
+  overflow-x: hidden;
+}
+:root {
+  --pink: #c64a7f;
+  --ink: #44303d;
+  --muted: #997e8e;
+}
+
+/* 顶部品牌栏 */
+.brand {
+  height: 64px; background: #fff; border-bottom: 1px solid #efdce5;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 30px; position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+}
+
+/* 页面主体框架 */
+.app-layout {
+  display: flex; margin-top: 64px; min-height: calc(100vh - 64px);
+}
+
+/* 左侧侧边栏 */
+.sidebar {
+  width: 240px; background: #fff; border-right: 1px solid #efdce5;
+  position: fixed; top: 64px; bottom: 0; left: 0; padding: 20px 10px;
+  display: flex;
+  flex-direction: column; /* 纵向排列 */
+}
+.sidebar-account {
+  margin-top: auto; /* 自动把元素推到最底部 */
+  padding-top: 20px;
+  border-top: 1px dashed #efdce5;
+}
+.sidebar-account span {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+  word-break: break-all;
+}
+.sidebar-account button {
+  width: 100%;
+}
+.menu-item {
+  padding: 15px 20px; margin-bottom: 8px; border-radius: 12px; cursor: pointer;
+  font-size: 15px; color: #666; transition: all 0.2s; display: flex; align-items: center; gap: 12px;
+}
+.menu-item:hover { background: #fcf1f6; color: var(--pink); }
+.menu-item.active {
+  background: var(--pink); color: white; font-weight: bold;
+  box-shadow: 0 4px 12px rgba(198, 74, 127, 0.3);
+}
+
+/* 右侧内容区 */
+.main-content {
+  flex: 1;
+  margin-left: 240px;
+  padding: 30px 40px;
+  width: calc(100% - 240px); /* 强制宽度 */
+  max-width: calc(100vw - 240px); /* 防止溢出 */
+  box-sizing: border-box;
+}
+.view-section { animation: fadeIn 0.3s ease-in-out; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 修复登录卡片的宽度 */
+.email-card { max-width: 460px; margin: 20px 0; }
+
+/* Live2D 容器 */
+#live2d-widget {
+  position: fixed;
+  left: 245px;
+  bottom: 0px;
+  width: 215px;  /* 从 180 放大到 200 */
+  height: 280px; /* 从 260 放大到 300 */
+  z-index: 99999;
+  cursor: grab;
+  pointer-events: auto;
+  user-select: none;
+}
+#live2d-widget:active {
+  cursor: grabbing; /* 拖拽时变成抓紧手势 */
+}
+/* 移动端隐藏虚拟人，防止挡住视线 */
+@media (max-width: 768px) {
+  #live2d-widget { display: none; }
+}
+
+/* ==================== 未登录时的全屏居中样式 ==================== */
+/* 隐藏侧边栏 */
+body.not-logged-in .sidebar {
+  display: none !important;
+}
+
+/* 隐藏顶部提示语和标题 */
+body.not-logged-in .top-bar .eyebrow,
+body.not-logged-in .top-bar #status,
+body.not-logged-in .view-section {
+  display: none !important;
+}
+
+/* 让主内容区占满全屏，并让内部元素垂直水平居中 */
+body.not-logged-in .main-content {
+  margin-left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: calc(100vh - 64px); /* 减去顶部品牌栏的高度 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fcf5f8;
+}
+
+/* 让 top-bar 容器不要挡住居中计算 */
+body.not-logged-in .top-bar {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 0;
+}
+
+/* 给登录卡片加一点高级阴影 */
+body.not-logged-in .email-card {
+  margin: 0;
+  box-shadow: 0 20px 50px rgba(198, 74, 127, 0.15);
+  border: 1px solid #f0dfe7;
+  width: 100%;
+  max-width: 420px; /* 控制登录框宽度 */
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header class="brand">
+  <div><strong>✳ Bloom</strong><br><small>DATA WORKSPACE</small></div>
+  <span>销售分析 · 给学习一点温柔的秩序</span>
+</header>
+
+<div class="app-layout">
+
+  <!-- 左侧导航栏 -->
+  <aside class="sidebar">
+      <div class="menu-item active" onclick="switchView('dashboard', this)">
+        <span>📊</span> 核心数据看板
+      </div>
+      <div class="menu-item" onclick="switchView('report', this)">
+        <span>📝</span> AI 运营报告
+      </div>
+      <div class="menu-item" onclick="switchView('persona', this)">
+        <span>👥</span> 客户画像分析
+      </div>
+
+      <!-- 把账号信息移到左侧底部 -->
+      <div class="sidebar-account" id="accountBar" hidden>
+        <span id="accountMail"></span>
+        <button class="ghost" onclick="doLogout()">退出登录</button>
+      </div>
+  </aside>
+
+  <!-- 右侧主内容区 -->
+  <main class="main-content">
+
+    <!-- 顶部的状态与登录栏 -->
+    <div class="top-bar">
+      <div class="eyebrow">A LITTLE CLARITY, EVERY DAY</div>
+
+      <!-- 后端状态 -->
+      <div id="status">正在检测后端…</div>
+
+      <!-- 登录卡片 -->
+      <div class="card email-card" id="loginCard" hidden>
+        <h2 class="section-title">欢迎回来</h2>
+        <p class="section-desc">使用邮箱验证码登录，开启销售图表与 AI 数据助手。</p>
+        <div class="row">
+          <input id="mail" type="email" autocomplete="email" placeholder="输入邮箱，如 123456@qq.com">
+          <button id="sendCodeButton" onclick="sendCode()">发送验证码</button>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <input id="vcode" type="text" placeholder="输入邮件里收到的 4 位验证码">
+          <button class="ghost" id="loginButton" onclick="doLogin()">登录并进入</button>
+          <span id="loginMsg" class="result"></span>
+        </div>
+        <div class="tip">
+          验证码有效期为 5 分钟，登录后可查看图表并使用 AI 助手。登录状态保留一天。
+        </div>
+      </div>
+
+
+    </div>
+
+    <!-- ==================== 视图 1：核心数据看板 ==================== -->
+    <div id="view-dashboard" class="view-section" hidden>
+      <h1 style="font-size:28px; margin-bottom:20px;">让每一份数据，都清晰可见。</h1>
+
+      <div class="card chart-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+          <div>
+            <h2 class="section-title" style="margin: 0;">销售表现大屏</h2>
+            <p class="section-desc" style="margin: 5px 0 0 0;">MySQL 数据实时统计 · 一屏尽览核心指标</p>
+          </div>
+          <div>
+            <button onclick="exportExcel()" style="background: #fff; color: #c64a7f; border: 1px solid #c64a7f; border-radius: 20px; margin-right: 10px; font-weight: bold; cursor: pointer; padding: 10px 20px;">
+              📥 导出经营分析报表
+            </button>
+            <button onclick="switchView('report', document.querySelectorAll('.menu-item')[1])" style="background: linear-gradient(135deg, #c64a7f, #e48eb1); box-shadow: 0 4px 15px #c64a7f40; border-radius: 20px; font-weight: bold;">
+              ✨ 前往 AI 分析台
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI 卡片区域 (放在卡片里面) -->
+        <div class="kpi-grid">
+          <div class="kpi-card"><h3>总销售额 (元)</h3><p id="kpi-sales">--</p></div>
+          <div class="kpi-card"><h3>总订单量 (笔)</h3><p id="kpi-orders">--</p></div>
+          <div class="kpi-card"><h3>平均客单价 (元)</h3><p id="kpi-avg">--</p></div>
+          <div class="kpi-card"><h3>退货率 (%)</h3><p id="kpi-return">--</p></div>
+        </div>
+
+        <!-- 图表区域 (放在卡片里面) -->
+        <div class="chart-grid">
+          <div class="chart-box">
+            <div class="chart-title">商品类别销售额排行</div>
+            <div id="chart-top" class="echarts-container"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">月度销售趋势</div>
+            <div id="chart-trend" class="echarts-container"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">商品品类占比</div>
+            <div id="chart-pie" class="echarts-container"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">支付方式分布</div>
+            <div id="chart-payment" class="echarts-container"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 视图 2：AI 专属分析台 ==================== -->
+    <div id="view-report" class="view-section" hidden>
+      <h1 style="font-size:28px; margin-bottom:20px;">AI 智能运营洞察</h1>
+
+      <div class="card" style="padding: 60px 40px; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;">
+        <div style="font-size: 70px; margin-bottom: 20px;">🤖</div>
+        <h2 style="color: var(--pink); margin-bottom: 10px;">一键生成今日高管级分析日报</h2>
+        <p style="color: #666; margin-bottom: 30px; max-width: 500px; line-height: 1.6;">
+          无需手动查表看图。大模型将自动扫描数据库中 25 万条真实数据，提取核心指标（销售额、退货率、品类占比），并结合用户画像，直接为您撰写出一份专业的复盘报告。
+        </p>
+        <button onclick="generateAIReport(); openChat(true);" style="font-size: 16px; padding: 15px 40px; border-radius: 30px; box-shadow: 0 10px 20px #c64a7f40;">
+          ✨ 立即生成分析报告
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== 视图 3：客户画像分析 ==================== -->
+<div id="view-persona" class="view-section" hidden>
+  <h1 style="font-size:28px; margin-bottom:20px;">多维客户画像洞察</h1>
+
+  <div class="card chart-card">
+    <!-- 改成上下堆叠，让图表更宽 -->
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+
+      <div class="chart-box" style="height: 400px;">
+        <div class="chart-title">性别比例构成</div>
+        <!-- 高度加大到 350px -->
+        <div id="chart-gender" class="echarts-container" style="height: 350px;"></div>
+      </div>
+
+      <div class="chart-box" style="height: 450px;">
+        <div class="chart-title">年龄与消费力关联</div>
+        <!-- 高度加大到 400px -->
+        <div id="chart-age" class="echarts-container" style="height: 400px;"></div>
+      </div>
+
+      <div class="card" style="margin-top: 20px;">
+        <h2 class="section-title" style="margin-top:0; color:#c64a7f;">🚨 高价值客户流失预警 (AI 预测)</h2>
+        <p class="section-desc">基于随机森林算法，系统自动识别出消费能力高但即将流失的客户。</p>
+
+        <div style="display: flex; gap: 20px;">
+          <div style="flex: 2;">
+            <table style="width:100%; border-collapse: collapse; text-align: center;">
+              <thead>
+                <tr style="border-bottom: 2px solid #eee; color: #666;">
+                  <th style="padding:10px;">客户ID</th><th>性别</th><th>总消费额 (元)</th><th>退货次数</th><th style="color:#d63031;">流失概率</th>
+                </tr>
+              </thead>
+              <tbody id="risk-table-body">
+                <tr><td colspan="5" style="padding:20px;">正在调用 AI 模型预测中...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="flex: 1; background: #faf8f9; border-radius: 12px; padding: 15px;">
+            <h4 style="margin-top:0;">为什么他们会流失？</h4>
+            <p style="font-size: 12px; color:#999; margin-bottom: 15px;">模型特征重要性排名</p>
+            <div id="feature-weight-chart" style="height: 150px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </main>
+</div>
+
+<script>
+/* ===================== 0. 基础配置 ===================== */
+
+// 页面和接口使用同一个 Django 地址。
+let API = location.origin + "/api";
+let authenticated = false;
+let authGeneration = 0; // 忽略退出登录前发出的旧请求结果。
+let chart = null;      // ECharts 实例
+
+const statusBox = document.getElementById("status");
+
+/* ===================== 1. 工具函数 ===================== */
+
+// 统一显示状态条
+function setStatus(text, ok) {
+  statusBox.textContent = text;
+  statusBox.className = ok === true ? "ok" : ok === false ? "bad" : "";
+}
+
+// 统一显示登录结果
+function setLoginMsg(text, ok) {
+  const box = document.getElementById("loginMsg");
+  box.textContent = text;
+  box.className = "result " + (ok ? "ok" : "bad");
+}
+
+// 所有请求都走这里：超时、报错、JSON 解析统一处理
+async function request(path, options = {}) {
+  const res = await fetch(API + path, {credentials:'same-origin', cache:'no-store', signal:AbortSignal.timeout(15000), ...options});
+  if (res.status === 401) applySession(null);
+  if (!(res.headers.get('content-type') || '').includes('application/json')) {
+    const preview = (await res.text()).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 120);
+    throw new Error(`接口返回了非 JSON 内容（HTTP ${res.status}）：${preview || '请查看 Django 终端日志'}`);
+  }
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.message || '请求失败，请刷新重试');
+  return data;
+}
+
+let isLive2DInitialized = false;
+function applySession(mail) {
+  authenticated = Boolean(mail);
+  authGeneration++;
+
+  // 获取需要的 DOM 元素
+  const loginCard = document.getElementById('loginCard');
+  const accountBar = document.getElementById('accountBar');
+  const chatToggle = document.getElementById('chatToggle');
+  const l2dWidget = document.getElementById('live2d-widget');
+
+  // 隐藏所有的视图页面
+  document.querySelectorAll('.view-section').forEach(el => el.hidden = true);
+
+  if (!authenticated) {
+    // ================= 未登录状态 =================
+    // 【新增】给 body 加上未登录类名
+    document.body.classList.add('not-logged-in');
+
+    loginCard.hidden = false; // 显示登录卡片
+    accountBar.hidden = true; // 隐藏侧边栏账号信息
+    chatToggle.hidden = true; // 隐藏右下角悬浮球
+    if (l2dWidget) l2dWidget.style.display = 'none'; // 隐藏 Live2D 模型
+
+    openChat(false); // 强制关闭 AI 对话框
+
+    // 清理聊天记录和图表实例
+    document.querySelectorAll('#messages .message').forEach((el, index) => {if(index > 0) el.remove();});
+    document.getElementById('question').value = '';
+    document.getElementById('chatStatus').textContent = 'Enter 发送 · Shift + Enter 换行';
+    Object.values(charts).forEach(c => c && c.dispose());
+    for (let key in charts) charts[key] = null;
+
+    setStatus('请先登录，图表和 AI 助手将在登录后开放。');
+  } else {
+    // ================= 已登录状态 =================
+    // 【新增】登录成功，移除该类名，恢复正常的后台布局
+    document.body.classList.remove('not-logged-in');
+    loginCard.hidden = true; // 隐藏登录卡片
+    accountBar.hidden = false; // 显示侧边栏账号信息
+    chatToggle.hidden = false; // 显示右下角悬浮球
+    if (l2dWidget) {
+      l2dWidget.style.display = 'block';
+
+      // 【关键】如果还没初始化过，现在立刻初始化！
+      if (!isLive2DInitialized) {
+        // 延迟 100 毫秒，确保页面布局（body.not-logged-in 移除）已经稳定
+        setTimeout(() => {
+          initLive2D();
+          isLive2DInitialized = true;
+        }, 100);
+      }
+    }
+
+    // 默认展示核心数据看板
+    switchView('dashboard', document.querySelector('.menu-item.active'));
+    setStatus('登录成功，欢迎进入数据工作台。', true);
+  }
+}
+
+async function authPost(path, fields = {}) {
+  const session = await request('/session/');
+  return request(path, {method:'POST', headers:{'X-CSRFToken':session.csrfToken}, body:new URLSearchParams(fields)});
+}
+
+async function restoreSession() {
+  try {
+    const data = await request('/session/');
+    applySession(data.authenticated ? data.mail : null);
+    if (authenticated) await loadDashboard();
+  } catch (e) {
+    applySession(null);
+    setStatus(e.message, false);
+  }
+}
+
+/* ===================== 3. 图表 ===================== */
+
+// 存 4 个 ECharts 实例
+const charts = {
+  top: null,
+  trend: null,
+  pie: null,
+  payment: null,
+  gender: null,
+  age: null
+};
+
+// 初始化并加载所有图表
+async function loadDashboard() {
+  if (!authenticated) return;
+
+  if (typeof echarts === "undefined") {
+    setStatus("ECharts 没加载成功，检查网络后刷新", false);
+    return;
+  }
+
+  // 定义要加载的图表列表
+  const chartConfigs = [
+    { key: 'top', id: 'chart-top', api: '/chart/top-products/' },
+    { key: 'trend', id: 'chart-trend', api: '/chart/monthly-trend/' },
+    { key: 'pie', id: 'chart-pie', api: '/chart/category-pie/' },
+    { key: 'payment', id: 'chart-payment', api: '/chart/payment-distribution/' }
+  ];
+
+  setStatus("正在加载全量数据大屏...", null);
+
+  // 遍历初始化并开启 Loading 动画
+  chartConfigs.forEach(cfg => {
+    const dom = document.getElementById(cfg.id);
+    if (!charts[cfg.key] && dom) {
+      charts[cfg.key] = echarts.init(dom);
+      // 显示加载动画
+      charts[cfg.key].showLoading('default', {
+        text: '数据计算中...',
+        color: '#c64a7f',
+        textColor: '#44303d',
+        maskColor: 'rgba(255, 255, 255, 0.8)'
+      });
+    }
+  });
+
+  // 并发请求所有接口，提升加载速度
+  try {
+    // 把 KPI 接口也加到请求列表里
+    const promises = chartConfigs.map(cfg => request(cfg.api));
+    promises.push(request('/chart/kpi/')); // 多请求一个 KPI 接口
+
+    const results = await Promise.all(promises);
+
+    // 渲染图表数据 (前4个结果是图表)
+    results.slice(0, 4).forEach((option, index) => {
+      const key = chartConfigs[index].key;
+      if (charts[key]) {
+        charts[key].hideLoading();
+        charts[key].setOption(option, true);
+      }
+    });
+
+    // 渲染 KPI 数据 (最后1个结果是 KPI)
+    const kpiData = results[4];
+    if (kpiData && kpiData.total_sales !== undefined) {
+      document.getElementById('kpi-sales').innerText = kpiData.total_sales.toLocaleString();
+      document.getElementById('kpi-orders').innerText = kpiData.total_orders.toLocaleString();
+      document.getElementById('kpi-avg').innerText = kpiData.avg_amount.toLocaleString();
+      document.getElementById('kpi-return').innerText = kpiData.return_rate + '%';
+    }
+
+    setStatus("全量数据大屏加载完毕", true);
+  } catch (e) {
+    // ... 报错处理保持不变
+    setStatus("部分图表加载失败：" + e.message, false);
+    // 失败也要关掉 loading，防止一直转圈
+    Object.values(charts).forEach(c => c && c.hideLoading());
+  }
+}
+
+/* ===================== 4. 登录 ===================== */
+
+async function sendCode() {
+  const input = document.getElementById('mail');
+  const mail = input.value.trim();
+  if (!mail || !input.checkValidity()) return setLoginMsg('请输入有效邮箱', false);
+  const button = document.getElementById('sendCodeButton');
+  button.disabled = true;
+  try {
+    const data = await authPost('/send_vcode/', {to_mail:mail});
+    setLoginMsg(data.message || '验证码已发送，请查看邮箱', true);
+  } catch (e) {setLoginMsg(e.message, false);}
+  finally {button.disabled = false;}
+}
+
+async function doLogin() {
+  const mail = document.getElementById('mail').value.trim();
+  const vcode = document.getElementById('vcode').value.trim();
+  if (!mail || !vcode) return setLoginMsg('请填写邮箱和验证码', false);
+  const button = document.getElementById('loginButton');
+  button.disabled = true;
+  try {
+    const data = await authPost('/login/', {mail, vcode});
+    document.getElementById('vcode').value = '';
+    setLoginMsg('', true);
+    applySession(data.mail);
+    await loadDashboard();
+  } catch (e) {setLoginMsg(e.message, false);}
+  finally {button.disabled = false;}
+}
+
+async function doLogout() {
+  try {await authPost('/logout/'); applySession(null);}
+  catch (e) {setStatus('退出失败：' + e.message, false);}
+}
+
+// 等待聊天面板也完成创建后，再恢复服务器中的登录状态。
+window.addEventListener('DOMContentLoaded', restoreSession);
+
+// 一键生成 AI 运营报告
+function generateAIReport() {
+  if (!authenticated) return;
+
+  // 1. 打开聊天窗口
+  const chatPanel = document.getElementById('chatPanel');
+  const chatToggle = document.getElementById('chatToggle');
+  if (chatPanel.hidden) {
+    chatPanel.hidden = false;
+    chatToggle.setAttribute('aria-expanded', 'true');
+  }
+
+  // 2. 获取页面上已经渲染出来的 KPI 数据（直接从 DOM 里拿）
+  const sales = document.getElementById('kpi-sales').innerText;
+  const orders = document.getElementById('kpi-orders').innerText;
+  const avg = document.getElementById('kpi-avg').innerText;
+  const returnRate = document.getElementById('kpi-return').innerText;
+
+  // 3. 构造“带数据”的 Prompt
+  const prompt = `你是一名资深电商运营总监。这是我们系统刚统计出的真实数据：
+- 总销售额：${sales} 元
+- 总订单量：${orders} 笔
+- 平均客单价：${avg} 元
+- 整体退货率：${returnRate}%
+- 畅销品类：Books（书籍）和 Clothing（服装）位居前两名。
+- 支付偏好：信用卡（Credit Card）和 PayPal 是用户最常用的支付方式。
+
+请根据以上给出的数据，直接为我撰写一份今日的【电商运营分析日报】。
+报告包含四个段落：1. 数据总览；2. 品类与支付表现；3. 用户画像推测；4. 风险提示与改进建议。
+注意：数据我已经提供给你了，**请不要生成任何 SQL 语句去查数据库**。直接输出排版好的报告正文，不要输出代码块，字数300字左右，语言专业干练。`;
+
+  // 4. 提交给 AI
+  const questionInput = document.getElementById('question');
+  const chatForm = document.getElementById('chatForm');
+
+  questionInput.value = prompt;
+  chatForm.requestSubmit();
+}
+
+/* ==================== 左侧导航切换逻辑 ==================== */
+function switchView(viewName, element) {
+  // 【新增】如果没有登录，直接拒绝，并弹窗提示
+  if (!authenticated) {
+    return alert('请先在页面中央输入邮箱和验证码进行登录！');
+  }
+  document.querySelectorAll('.view-section').forEach(el => el.hidden = true);
+  const target = document.getElementById('view-' + viewName);
+  if (target) target.hidden = false;
+
+  if (element) {
+    document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+    element.classList.add('active');
+  }
+
+  // 大屏的图表重新计算尺寸
+  if (viewName === 'dashboard') {
+    setTimeout(() => { Object.values(charts).forEach(c => c && c.resize()); }, 50);
+  }
+
+  if (viewName === 'persona') {
+    // 延迟加载，确保 DOM 已经显示出来，再初始化 ECharts
+    setTimeout(() => {
+      loadPersonaCharts();
+    }, 100);
+  }
+}
+
+// 新增的加载函数
+async function loadPersonaCharts() {
+  if (!authenticated) return;
+
+  const domGender = document.getElementById('chart-gender');
+  const domAge = document.getElementById('chart-age');
+
+  // 如果容器已经有实例，先销毁，防止宽度算错
+  if (charts.gender) { charts.gender.dispose(); charts.gender = null; }
+  if (charts.age) { charts.age.dispose(); charts.age = null; }
+
+  charts.gender = echarts.init(domGender);
+  charts.age = echarts.init(domAge);
+
+  charts.gender.showLoading('default', { text: '加载中...', color: '#c64a7f' });
+  charts.age.showLoading('default', { text: '加载中...', color: '#c64a7f' });
+
+  try {
+    const [genderOpt, ageOpt] = await Promise.all([
+      request('/chart/gender-pie/'),
+      request('/chart/age-sales/')
+    ]);
+    charts.gender.hideLoading();
+    charts.age.hideLoading();
+
+    charts.gender.setOption(genderOpt, true);
+    charts.age.setOption(ageOpt, true);
+
+    // 强制重新计算一次尺寸
+    charts.gender.resize();
+    charts.age.resize();
+
+  } catch (e) {
+    charts.gender.hideLoading();
+    charts.age.hideLoading();
+    console.error("客户画像加载失败", e);
+  }
+
+  try {
+    const mlData = await request('/chart/ml-predict/');
+
+    // 1. 填充表格
+    const tbody = document.getElementById('risk-table-body');
+    tbody.innerHTML = '';
+    if (mlData.high_risk_customers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" style="padding:20px;">目前暂无高危流失客户，保持得不错！</td></tr>';
+    } else {
+        mlData.high_risk_customers.forEach(c => {
+            tbody.innerHTML += `
+                <tr style="border-bottom: 1px solid #f0f0f0;">
+                    <td style="padding:10px;">${c.customer_id}</td>
+                    <td>${c.gender}</td>
+                    <td style="color:#c64a7f; font-weight:bold;">¥ ${Number(c.total_spent).toLocaleString()}</td>
+                    <td>${c.return_count}</td>
+                    <td style="color:#d63031; font-weight:bold;">${c.churn_prob}%</td>
+                </tr>
+            `;
+        });
+    }
+
+    // 2. 渲染特征重要性（可以复用 echarts 画个小横向柱状图，或者用最简单的文字）
+    const featureText = mlData.feature_importance.map(f => `<div style="margin-bottom:8px; font-size:12px;"><b>${f.name}</b>: 占比 ${f.weight}%</div>`).join('');
+    document.getElementById('feature-weight-chart').innerHTML = featureText;
+
+  } catch (err) {
+    console.error("AI 预测加载失败", err);
+  }
+}
+</script>
+
+<!-- 可拖拽的悬浮球 -->
+<div class="fab-container" id="chatToggle" aria-expanded="false" title="召唤 AI 数据助手" >
+  <div class="fab-icon">✧</div>
+</div>
+
+<!-- 右侧滑出的大型聊天面板 -->
+<section class="chat-drawer" id="chatPanel" role="dialog" aria-labelledby="chatTitle">
+  <div class="chat-head">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <b aria-hidden="true" style="font-size:24px;">✧</b>
+      <div>
+        <strong id="chatTitle">AI 数据分析师</strong>
+        <small style="display:block; opacity:0.8; font-size:11px; margin-top:3px;">随时为您解答数据背后的秘密</small>
+      </div>
+    </div>
+    <button class="chat-close" id="closeChat" aria-label="收起聊天窗口">×</button>
+  </div>
+
+  <div class="messages" id="messages" role="log" aria-live="polite">
+    <div class="message assistant">
+      你好，主管！我是您的专属 AI 数据助手。您可以让我帮您写一份运营日报，或者直接问我关于销售额、客户流失的问题。
+    </div>
+    <div class="suggestions">
+      <button data-question="按年龄段统计销售总额，并从高到低排序。">↗ 按年龄段看看销售额排行</button>
+      <button data-question="按商品统计销售总额，并从高到低排序。">◈ 哪些商品的销售额最高？</button>
+      <button data-question="销售记录一共有多少条？">◌ 数据库里有多少条销售记录？</button>
+    </div>
+    <p class="chat-note">每次问题独立处理，刷新后清空页面消息。</p>
+  </div>
+
+  <form id="chatForm" class="composer">
+    <label class="sr-only" for="question">输入数据库问题</label>
+    <div class="composer-row">
+      <textarea id="question" rows="2" maxlength="2000" placeholder="想了解哪一份数据？(Enter 发送)"></textarea>
+      <button id="chatSend" type="submit">发送</button>
+    </div>
+    <p id="chatStatus" role="status">Enter 发送 · Shift + Enter 换行</p>
+  </form>
+</section>
+<script>
+const byId=id=>document.getElementById(id);let chatBusy=false;
+
+function addMessage(value,role){const el=document.createElement('div');el.className='message '+role;el.textContent=value;byId('messages').appendChild(el);byId('messages').scrollTop=byId('messages').scrollHeight;return el;}
+async function aiRequest(path,options={},timeout=12000){const res=await fetch(path,{...options,credentials:'same-origin',signal:AbortSignal.timeout(timeout)});if(res.status===401)applySession(null);if(!(res.headers.get('content-type')||'').includes('application/json'))throw new Error(res.status===403?'请求校验失败，请刷新页面重试。':`接口尚未就绪（${res.status}），请重启 Django 并从首页打开。`);const data=await res.json();if(!res.ok||(data.code!==undefined&&data.code!==200))throw new Error(data.message||'请求失败，请稍后重试。');return data;}
+async function sendQuestion(event){if (!authenticated) return;event.preventDefault();if(chatBusy||!authenticated)return;const generation=authGeneration;const question=byId('question').value.trim();if(!question){byId('chatStatus').textContent='先写下你的问题吧。';return;}if(!/^https?:$/.test(location.protocol)){byId('chatStatus').textContent='请从 http://127.0.0.1:8000/ 打开页面。';return;}
+chatBusy=true;byId('chatSend').disabled=true;document.querySelectorAll('[data-question]').forEach(b=>b.disabled=true);addMessage(question,'user');byId('question').value='';const reply=addMessage('正在查询和整理回答…','assistant');byId('chatStatus').textContent='正在思考，请稍等…';
+try{const csrf=await aiRequest('/api/ai/csrf/');const data=await aiRequest('/api/ai/chat/',{method:'POST',headers:{'Content-Type':'application/json','X-CSRFToken':csrf.csrfToken},body:JSON.stringify({question})},90000);if(!authenticated||generation!==authGeneration)return;if(typeof data.answer!=='string')throw new Error('回答格式不正确，请检查后端。');reply.textContent=data.answer;byId('chatStatus').textContent='回答完成 · 每次问题独立处理';}
+catch(error){if(!authenticated||generation!==authGeneration)return;reply.textContent=error.name==='TimeoutError'?'等待超时，请稍后重试。':error.message;reply.classList.add('error');byId('chatStatus').textContent='本次未完成，你可以重试。';if(!byId('question').value)byId('question').value=question;}
+finally{chatBusy=false;byId('chatSend').disabled=false;document.querySelectorAll('[data-question]').forEach(b=>b.disabled=false);byId('messages').scrollTop=byId('messages').scrollHeight;}}
+byId('chatForm').addEventListener('submit',sendQuestion);
+byId('question').addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();byId('chatForm').requestSubmit();}});
+
+document.querySelectorAll('[data-question]').forEach(button=>button.onclick=()=>{byId('question').value=button.dataset.question;byId('question').focus();});
+window.addEventListener('resize', () => {
+  Object.values(charts).forEach(c => c && c.resize());
+});
+/* ==================== 悬浮球拖拽 & 抽屉动画 ==================== */
+const fab = document.getElementById('chatToggle');
+const chatPanel = document.getElementById('chatPanel');
+const closeBtn = document.getElementById('closeChat');
+
+let isDragging = false;
+let hasDragged = false; // 记录是否真的发生了拖拽（防止拖拽后误触打开面板）
+let startX, startY, initialLeft, initialTop;
+
+// 初始化位置（因为默认用了 right/bottom，为了让拖拽流畅，转为 left/top 绝对定位）
+function initFabPosition() {
+  const rect = fab.getBoundingClientRect();
+  // 切换为 left/top 定位，并移除 right/bottom
+  fab.style.right = 'auto';
+  fab.style.bottom = 'auto';
+  fab.style.left = rect.left + 'px';
+  fab.style.top = rect.top + 'px';
+}
+
+fab.addEventListener('mousedown', (e) => {
+  isDragging = true;
+  hasDragged = false;
+  startX = e.clientX;
+  startY = e.clientY;
+
+  // 获取当前的实际位置
+  const rect = fab.getBoundingClientRect();
+  initialLeft = rect.left;
+  initialTop = rect.top;
+
+  fab.style.transition = 'none'; // 拖拽时取消过渡动画
+});
+
+document.addEventListener('mousemove', (e) => {
+  if (!isDragging) return;
+
+  const dx = e.clientX - startX;
+  const dy = e.clientY - startY;
+
+  // 判断位移超过 5 像素才认为是拖拽
+  if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+    hasDragged = true;
+  }
+
+  let newLeft = initialLeft + dx;
+  let newTop = initialTop + dy;
+
+  // 边界限制，防止拖出屏幕
+  const maxLeft = window.innerWidth - fab.offsetWidth;
+  const maxTop = window.innerHeight - fab.offsetHeight;
+
+  if (newLeft < 0) newLeft = 0;
+  if (newTop < 0) newTop = 0;
+  if (newLeft > maxLeft) newLeft = maxLeft;
+  if (newTop > maxTop) newTop = maxTop;
+
+  fab.style.left = newLeft + 'px';
+  fab.style.top = newTop + 'px';
+  fab.style.right = 'auto'; // 确保不冲突
+  fab.style.bottom = 'auto';
+});
+
+document.addEventListener('mouseup', () => {
+  if (!isDragging) return;
+  isDragging = false;
+  fab.style.transition = 'transform 0.2s, box-shadow 0.2s'; // 恢复悬浮动画
+
+  // 如果完全没有拖动（只是点击），则打开抽屉
+  if (!hasDragged) {
+    openChat(true);
+  }
+});
+
+// 抽屉打开/关闭逻辑
+function openChat(open) {
+  if (open) {
+    chatPanel.classList.add('open');
+    fab.setAttribute('aria-expanded', 'true');
+    // 确保输入框获取焦点
+    setTimeout(() => document.getElementById('question').focus(), 400);
+  } else {
+    chatPanel.classList.remove('open');
+    fab.setAttribute('aria-expanded', 'false');
+  }
+}
+
+closeBtn.addEventListener('click', () => openChat(false));
+
+// 初始化
+window.addEventListener('DOMContentLoaded', initFabPosition);
+/* ==================== Live2D 虚拟人加载 ==================== */
+async function initLive2D() {
+  const widget = document.getElementById('live2d-widget');
+  if (!widget) return;
+
+  try {
+    const app = new PIXI.Application({
+      backgroundAlpha: 0,
+      width: 215,  // 要和 CSS 里的宽一致
+      height: 280, // 要和 CSS 里的高一致
+      autoStart: true,
+      antialias: true
+    });
+    widget.appendChild(app.view);
+    app.view.style.width = '100%';
+    app.view.style.height = '100%';
+    // 让 Canvas 不捕获鼠标事件，交给外层 div
+    app.view.style.pointerEvents = 'none';
+
+    const modelPath = '/static/live2d/akigami/model.json';
+    const model = await PIXI.live2d.Live2DModel.from(modelPath);
+    app.stage.addChild(model);
+
+    // 1. 强制中心锚点
+    model.anchor.set(0.5, 0.5);
+
+    // 2. 缩放比例直接砍半，0.07 露腿，那就用 0.04
+    // 如果还是只露腿，改成 0.03 或 0.02
+    model.scale.set(0.032);
+
+    // 3. 绝对居中 (容器宽180, 高260，中心点就是 90, 130)
+    model.x = 100;
+    model.y = 150;
+
+    // 4. 【新增】强制重新计算画布尺寸，防止被登录页面的 CSS 布局挤压变形
+    app.renderer.resize(215, 280);
+
+    // 去水印代码
+    model.internalModel.on('beforeModelUpdate', () => {
+      model.internalModel.coreModel.setParameterValueById('Param265', 1.0);
+    });
+
+    console.log("Live2D 完美居中加载！");
+
+
+
+  } catch (error) {
+    console.error("Live2D 加载失败:", error);
+    widget.style.display = 'none';
+  }
+}
+/* ==================== Live2D 终极拖拽（时间锁版） ==================== */
+window.addEventListener('DOMContentLoaded', () => {
+  const l2dWidget = document.getElementById('live2d-widget');
+  if (!l2dWidget) return;
+
+  let isDragging = false;
+  let startX, startY, initialLeft, initialTop;
+  let lastDragEndTime = 0; // 记录拖拽结束的时间戳
+
+  // 1. 鼠标按下
+  l2dWidget.addEventListener('mousedown', (e) => {
+    e.preventDefault();
+    isDragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+
+    const rect = l2dWidget.getBoundingClientRect();
+    initialLeft = rect.left;
+    initialTop = rect.top;
+
+    l2dWidget.style.right = 'auto';
+    l2dWidget.style.bottom = 'auto';
+    l2dWidget.style.left = initialLeft + 'px';
+    l2dWidget.style.top = initialTop + 'px';
+  });
+
+  // 2. 鼠标移动（真正的拖拽）
+  document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    // 移动超过 5 像素，记录时间
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+      lastDragEndTime = new Date().getTime(); // 只要在动，就刷新时间
+    }
+
+    let newLeft = initialLeft + dx;
+    let newTop = initialTop + dy;
+
+    const maxLeft = window.innerWidth - l2dWidget.offsetWidth;
+    const maxTop = window.innerHeight - l2dWidget.offsetHeight;
+
+    if (newLeft < 0) newLeft = 0;
+    if (newTop < 0) newTop = 0;
+    if (newLeft > maxLeft) newLeft = maxLeft;
+    if (newTop > maxTop) newTop = maxTop;
+
+    l2dWidget.style.left = newLeft + 'px';
+    l2dWidget.style.top = newTop + 'px';
+  });
+
+  // 3. 鼠标松开
+  document.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  // 4. 核心拦截：点击事件（彻底解决误触）
+  l2dWidget.addEventListener('click', (e) => {
+    const now = new Date().getTime();
+    // 如果距离上次拖拽结束不到 200 毫秒，说明刚刚是拖拽，直接拦截！
+    if (now - lastDragEndTime < 200) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    // 否则，说明是干净的点击，打开抽屉
+    openChat(true);
+  });
+});
+// 页面加载完成后启动虚拟人
+//window.addEventListener('DOMContentLoaded', () => {
+  // 延迟 1 秒加载，防止抢占图表初始化的资源
+//    setTimeout(initLive2D, 1000);});
+
+// 一键导出 Excel 报表
+function exportExcel() {
+  if (!authenticated) return;
+
+  // 1. 显示 Loading 遮罩
+  const overlay = document.getElementById('loading-overlay');
+  overlay.style.display = 'flex';
+
+  // 2. 使用 fetch 下载文件
+  fetch('/api/chart/export-excel/', {
+    method: 'GET',
+    credentials: 'same-origin' // 带上登录凭证
+  })
+  .then(response => {
+    if (!response.ok) throw new Error('导出失败');
+    // 获取文件流
+    return response.blob();
+  })
+  .then(blob => {
+    // 3. 创建一个隐藏的 <a> 标签触发下载
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.style.display = 'none';
+    a.href = url;
+
+    // 设置下载的文件名
+    const today = new Date().toISOString().slice(0,10).replace(/-/g, '');
+    a.download = `Ecommerce_Report_${today}.xlsx`;
+
+    document.body.appendChild(a);
+    a.click();
+
+    // 清理
+    window.URL.revokeObjectURL(url);
+    a.remove();
+  })
+  .catch(err => {
+    alert('导出失败：' + err.message);
+  })
+  .finally(() => {
+    // 4. 无论成功失败，隐藏遮罩
+    overlay.style.display = 'none';
+  });
+}
+</script>
+
+<!-- Live2D 虚拟人画布 -->
+<div id="live2d-widget" title="点击与我对话" onclick="openChat(true)"></div>
+<!-- 全屏 Loading 遮罩 -->
+<div id="loading-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(255,255,255,0.85); z-index: 999999; align-items: center; justify-content: center; flex-direction: column;">
+  <div style="width: 50px; height: 50px; border: 5px solid #f3f3f3; border-top: 5px solid #c64a7f; border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px;"></div>
+  <h2 style="color: #c64a7f; font-size: 18px;">📦 正在打包全量 25 万条数据，请稍候...</h2>
+  <p style="color: #999; font-size: 13px; margin-top: 10px;">(大数据量导出可能需要几秒钟，请勿关闭页面)</p>
+</div>
+
+
+</body>
+</html>

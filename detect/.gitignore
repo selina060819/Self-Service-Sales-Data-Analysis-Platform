@@ -1,0 +1,6 @@
+.env
+appname/local_config.py
+# 旧实验文件中含有直接写入的密钥，不提交。
+#model.py
+__pycache__/
+*.pyc

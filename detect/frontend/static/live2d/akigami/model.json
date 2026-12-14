@@ -1,0 +1,35 @@
+{
+	"Version": 3,
+	"FileReferences": {
+		"Moc": "model.moc3",
+		"Textures": [
+			"textures/texture_00.png",
+			"textures/texture_01.png",
+			"textures/texture_02.png",
+			"textures/texture_03.png",
+			"textures/texture_04.png",
+			"textures/texture_05.png",
+			"textures/texture_06.png",
+			"textures/texture_07.png",
+			"textures/texture_08.png",
+			"textures/texture_09.png"
+		],
+		"Physics": "physics.json",
+		"DisplayInfo": "cdi3.json"
+	},
+	"Groups": [
+		{
+			"Target": "Parameter",
+			"Name": "EyeBlink",
+			"Ids": [
+				"ParamEyeLOpen",
+				"ParamEyeROpen"
+			]
+		},
+		{
+			"Target": "Parameter",
+			"Name": "LipSync",
+			"Ids": []
+		}
+	]
+}
